@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Library Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Library Admin Panel</h1>
+        <div class="nav-right">
+            <span id="adminName">Admin</span>
+            <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="alertBox" class="alert"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h3>Total Books</h3><p id="statBooks">0</p></div>
+            <div class="stat-card"><h3>Registered Members</h3><p id="statMembers">0</p></div>
+            <div class="stat-card"><h3>Active Issues</h3><p id="statIssues">0</p></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('books', this)">Manage Books</button>
+            <button class="tab-btn" onclick="switchTab('members', this)">Members</button>
+            <button class="tab-btn" onclick="switchTab('transactions', this)">All Transactions</button>
+        </div>
+
+        <!-- Books Tab -->
+        <div id="tab-books" class="tab-section active">
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">Add / Edit Book</h3>
+                <form id="bookForm" class="form-grid">
+                    <input type="hidden" id="bookId">
+                    <div class="form-group">
+                        <label>ISBN</label>
+                        <input type="text" id="isbn" placeholder="978-..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="title" placeholder="Book title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Author</label>
+                        <input type="text" id="author" placeholder="Author name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <input type="text" id="category" placeholder="Programming" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Copies</label>
+                        <input type="number" id="totalCopies" min="1" value="1" required>
+                    </div>
+                    <div class="form-group" style="display:flex; gap:0.5rem;">
+                        <button type="submit" class="btn btn-primary" id="saveBookBtn">Add Book</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetBookForm()">Clear</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Book Inventory</h3>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search title, author, category...">
+                        <button class="btn btn-primary btn-sm" onclick="loadBooks()">Search</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ISBN</th><th>Title</th><th>Author</th><th>Category</th>
+                                <th>Total</th><th>Available</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members Tab -->
+        <div id="tab-members" class="tab-section">
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">Registered Members</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="membersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="tab-transactions" class="tab-section">
+            <div class="card">
+                <h3 style="margin-bottom: 1rem;">All Book Transactions</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Member</th><th>Book</th><th>Issue Date</th>
+                                <th>Due Date</th><th>Return Date</th><th>Fine (₹)</th><th>Status</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
